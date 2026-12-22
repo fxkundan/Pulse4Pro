@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle concentric acoustic halo -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,20 A34,34 0 1,1 53.99,20"
+        android:strokeWidth="1.5"
+        android:strokeColor="#3358D5FF" />
+    <!-- Left stylized blade earbud -->
+    <path
+        android:fillColor="#58D5FF"
+        android:pathData="M39,34 C44,34 48,38 48,43 C48,47 46,50 43,51 L43,72 C43,74.2 41.2,76 39,76 C36.8,76 35,74.2 35,72 L35,51 C32,50 30,47 30,43 C30,38 34,34 39,34 Z" />
+    <!-- Right stylized blade earbud -->
+    <path
+        android:fillColor="#E9EEF6"
+        android:pathData="M69,34 C74,34 78,38 78,43 C78,47 76,50 73,51 L73,72 C73,74.2 71.2,76 69,76 C66.8,76 65,74.2 65,72 L65,51 C62,50 60,47 60,43 C60,38 64,34 69,34 Z" />
+    <!-- Accent EQ wave -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M49,54 L52,48 L55,60 L58,52 L60,55"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeColor="#FFB454" />
+</vector>
