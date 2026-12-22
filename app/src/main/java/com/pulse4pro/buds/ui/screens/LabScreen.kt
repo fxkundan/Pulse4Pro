@@ -333,15 +333,28 @@ fun LabScreen(
         // Device telemetry & live SPP hex packet console
         item {
             GlassCard {
+                val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
                 SectionHeader(
                     title = "SPP Protocol Console",
                     subtitle = "FW ${state.firmwareVersion} · ${state.deviceAddress}",
                     trailing = {
-                        StatusPill(
-                            text = "CLEAR",
-                            dotColor = ObsidianTokens.TextMuted,
-                            onClick = viewModel::clearPacketLog
-                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            StatusPill(
+                                text = "COPY",
+                                dotColor = ObsidianTokens.IceCyan,
+                                onClick = {
+                                    val text = state.packetLog.joinToString("\n") { e ->
+                                        "${e.direction} ${e.msgIdHex} ${e.summary}${if (e.rawHex.isNotEmpty()) " | ${e.rawHex}" else ""}"
+                                    }
+                                    clipboard.setText(androidx.compose.ui.text.AnnotatedString(text))
+                                }
+                            )
+                            StatusPill(
+                                text = "CLEAR",
+                                dotColor = ObsidianTokens.TextMuted,
+                                onClick = viewModel::clearPacketLog
+                            )
+                        }
                     }
                 )
                 Spacer(Modifier.height(10.dp))
@@ -372,7 +385,7 @@ fun LabScreen(
                             )
                         }
                     } else {
-                        state.packetLog.take(10).forEach { entry ->
+                        state.packetLog.take(18).forEach { entry ->
                             val dirColor = when (entry.direction) {
                                 "TX" -> ObsidianTokens.IceCyan
                                 "RX" -> ObsidianTokens.Emerald

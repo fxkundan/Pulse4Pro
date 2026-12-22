@@ -4,6 +4,8 @@ enum class ConnectionMode {
     DISCONNECTED,
     CONNECTING,
     LIVE_SPP,
+    LIVE_SMEP,
+    AUDIO_ONLY,
     DEMO_PREVIEW
 }
 
@@ -85,7 +87,9 @@ data class PacketLogEntry(
 data class PairedBudsDevice(
     val name: String,
     val address: String,
-    val isLikelyBuds4Pro: Boolean
+    val isLikelyBuds4Pro: Boolean,
+    val isConnected: Boolean = false,
+    val batteryPercent: Int? = null
 )
 
 data class SceneProfile(

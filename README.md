@@ -4,9 +4,9 @@ An aesthetic, obsidian-themed native Android companion app for the **Samsung Gal
 
 ## Download APK
 
-- **Direct download:** [Pulse4Pro-v1.0.0.apk](https://github.com/fxkundan/Pulse4Pro/raw/main/releases/Pulse4Pro-v1.0.0.apk) (`1.3 MB`, Android 8.0+, signed v2)
-- **File page:** [`releases/Pulse4Pro-v1.0.0.apk`](releases/Pulse4Pro-v1.0.0.apk)
-- **SHA-256:** `a5edf29424aa3ea860f1ead5238971d922b83a1423917ff5c35f42a1682b0ebd`
+- **Direct download:** [Pulse4Pro-v1.1.0.apk](https://github.com/fxkundan/Pulse4Pro/raw/main/releases/Pulse4Pro-v1.1.0.apk) (`1.3 MB`, Android 8.0+, signed v2)
+- **File page:** [`releases/Pulse4Pro-v1.1.0.apk`](releases/Pulse4Pro-v1.1.0.apk)
+- **SHA-256:** `5af302e024d1183a3bb3646d457b997db4b40a1317851581300723b74f60ace2`
 
 ## Features
 

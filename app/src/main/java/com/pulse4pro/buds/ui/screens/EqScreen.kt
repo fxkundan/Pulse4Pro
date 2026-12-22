@@ -55,11 +55,13 @@ import com.pulse4pro.buds.model.HwEqPreset
 import com.pulse4pro.buds.ui.BudsViewModel
 import com.pulse4pro.buds.ui.components.EqCurveEditor
 import com.pulse4pro.buds.ui.components.GlassCard
+import com.pulse4pro.buds.ui.components.ObsidianSlider
 import com.pulse4pro.buds.ui.components.SectionHeader
 import com.pulse4pro.buds.ui.components.SettingToggleRow
 import com.pulse4pro.buds.ui.components.StatusPill
 import com.pulse4pro.buds.ui.theme.ObsidianTokens
 
+@androidx.compose.material3.ExperimentalMaterial3Api
 @Composable
 fun EqScreen(
     state: BudsUiState,
@@ -297,15 +299,11 @@ fun EqScreen(
                             color = ObsidianTokens.IceCyan
                         )
                     }
-                    Slider(
+                    ObsidianSlider(
                         value = state.stereoBalance,
                         onValueChange = viewModel::setStereoBalance,
                         valueRange = -1f..1f,
-                        colors = SliderDefaults.colors(
-                            thumbColor = ObsidianTokens.IceCyan,
-                            activeTrackColor = ObsidianTokens.IceCyan,
-                            inactiveTrackColor = ObsidianTokens.SurfaceActive
-                        )
+                        accent = ObsidianTokens.IceCyan
                     )
 
                     SettingToggleRow(
@@ -414,6 +412,7 @@ fun EqScreen(
     }
 }
 
+@androidx.compose.material3.ExperimentalMaterial3Api
 @Composable
 private fun RackSlider(
     label: String,
@@ -430,15 +429,11 @@ private fun RackSlider(
             Text(text = label, style = MaterialTheme.typography.labelMedium, color = ObsidianTokens.TextSecondary)
             Text(text = valueText, style = MaterialTheme.typography.labelSmall, color = accent)
         }
-        Slider(
+        ObsidianSlider(
             value = value,
             onValueChange = onValueChange,
             valueRange = 0f..1f,
-            colors = SliderDefaults.colors(
-                thumbColor = accent,
-                activeTrackColor = accent,
-                inactiveTrackColor = ObsidianTokens.SurfaceActive
-            )
+            accent = accent
         )
     }
 }

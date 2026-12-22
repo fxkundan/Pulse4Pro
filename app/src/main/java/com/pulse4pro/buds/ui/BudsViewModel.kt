@@ -75,13 +75,36 @@ class BudsViewModel(application: Application) : AndroidViewModel(application) {
                         prefs.saveLastDeviceAddress(event.address)
                         _uiState.update {
                             it.copy(
-                                connectionMode = ConnectionMode.LIVE_SPP,
+                                connectionMode = if (event.isSmepOnly) ConnectionMode.LIVE_SMEP else ConnectionMode.LIVE_SPP,
                                 deviceName = event.name,
                                 deviceAddress = event.address,
-                                statusBanner = "Connected over SPP RFCOMM"
+                                statusBanner = if (event.isSmepOnly) {
+                                    "Connected via SMEP read-only (${event.strategy})"
+                                } else {
+                                    "Connected via ${event.strategy}"
+                                }
                             )
                         }
-                        appendLog("SYS", "OK", "RFCOMM connected to ${event.name}", event.address)
+                        appendLog("SYS", "OK", "Connected via ${event.strategy}", event.address)
+                    }
+
+                    is BudsSppClient.ConnectionEvent.AudioOnlyConnected -> {
+                        prefs.saveLastDeviceAddress(event.address)
+                        _uiState.update {
+                            it.copy(
+                                connectionMode = ConnectionMode.AUDIO_ONLY,
+                                deviceName = event.name,
+                                deviceAddress = event.address,
+                                leftBattery = event.batteryPercent ?: it.leftBattery,
+                                rightBattery = event.batteryPercent ?: it.rightBattery,
+                                statusBanner = "A2DP + 9-Band DSP active · Force-stop Galaxy Buds app to unlock direct SPP ANC"
+                            )
+                        }
+                        appendLog("SYS", "A2DP", "Audio connected (SPP held by Samsung service)", event.reason)
+                    }
+
+                    is BudsSppClient.ConnectionEvent.Diagnostic -> {
+                        appendLog("SYS", event.tag, event.message, event.detail)
                     }
 
                     is BudsSppClient.ConnectionEvent.Disconnected -> {
@@ -636,6 +659,7 @@ class BudsViewModel(application: Application) : AndroidViewModel(application) {
         BudsProtocol.MSG_AMBIENT_VOLUME -> "AMBIENT_VOLUME"
         BudsProtocol.MSG_EXTRA_HIGH_AMBIENT -> "EXTRA_HIGH_AMBIENT"
         BudsProtocol.MSG_EQUALIZER -> "SET_EQUALIZER"
+        BudsProtocol.MSG_MANAGER_INFO -> "MANAGER_INFO"
         BudsProtocol.MSG_SOUND_BALANCE -> "SOUND_BALANCE"
         BudsProtocol.MSG_DETECT_CONVERSATIONS -> "VOICE_DETECT"
         BudsProtocol.MSG_DETECT_CONVERSATIONS_DURATION -> "VOICE_DETECT_TIMER"

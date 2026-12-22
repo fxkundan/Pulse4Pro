@@ -20,14 +20,18 @@ import java.util.UUID
 object BudsProtocol {
     val GEAR_MANAGER_UUID: UUID = UUID.fromString("2e73a4ad-332d-41fc-90e2-16bef06523f2")
     val AUTO_SWITCH_UUID: UUID = UUID.fromString("f8620674-a1ed-41ab-a8b9-de9ad655729d")
+    val STANDARD_SPP_UUID: UUID = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB")
 
     const val PREAMBLE: Byte = 0xFD.toByte()
     const val POSTAMBLE: Byte = 0xDD.toByte()
+    const val SMEP_PREAMBLE: Byte = 0xFC.toByte()
+    const val SMEP_POSTAMBLE: Byte = 0xCC.toByte()
 
     // Message IDs (decimal and hex matching Samsung SPP protocol)
     const val MSG_STATUS_UPDATED = 0x60            // 96
     const val MSG_EXTENDED_STATUS_UPDATED = 0x61   // 97
     const val MSG_RESPONSE_ACK = 0x42              // 66
+    const val MSG_VERSION_INFO = 0x68              // 104
     const val MSG_SET_IN_BAND_RINGTONE = 0x6E      // 110
     const val MSG_NOISE_CONTROL_ONE_EAR = 0x6F     // 111
     const val MSG_NOISE_CONTROLS = 0x78            // 120
@@ -36,6 +40,7 @@ object BudsProtocol {
     const val MSG_DETECT_CONVERSATIONS_DURATION = 0x7B // 123
     const val MSG_AMBIENT_VOLUME = 0x84            // 132
     const val MSG_EQUALIZER = 0x86                 // 134
+    const val MSG_MANAGER_INFO = 0x88              // 136
     const val MSG_AMBIENT_DURING_CALL = 0x8B       // 139
     const val MSG_SOUND_BALANCE = 0x8F             // 143
     const val MSG_LOCK_TOUCHPAD = 0x90             // 144
@@ -46,7 +51,6 @@ object BudsProtocol {
     const val MSG_FIND_MY_EARBUDS_START = 0xA0     // 160
     const val MSG_FIND_MY_EARBUDS_STOP = 0xA1      // 161
     const val MSG_MUTE_EARBUD = 0xA2               // 162
-    const val MSG_VERSION_INFO = 0x68              // 104
 
     data class SppFrame(
         val msgId: Int,
@@ -277,6 +281,27 @@ object BudsProtocol {
 
     fun buildFitTest(start: Boolean): ByteArray =
         encodeFrame(MSG_FIT_TEST, byteArrayOf(if (start) 1 else 0))
+
+    /**
+     * Introduces this app to the earbuds (Samsung Wearable client ID = 1) so the Buds
+     * immediately respond with EXTENDED_STATUS_UPDATED.
+     */
+    fun buildManagerInfo(isSamsungDevice: Boolean, sdkInt: Int): ByteArray =
+        encodeFrame(
+            MSG_MANAGER_INFO,
+            byteArrayOf(
+                1, // Wearable app client type
+                if (isSamsungDevice) 1 else 2,
+                (sdkInt and 0xFF).toByte()
+            )
+        )
+
+    /**
+     * Read-only property request on the Auto-Switch (SMEP) channel (FC ... CC).
+     */
+    fun buildSmepQueryValues(): ByteArray = byteArrayOf(
+        SMEP_PREAMBLE, 0x06, 0x00, 0x01, 0x44, 0x00, 0x02, 0x9B.toByte(), 0x97.toByte(), SMEP_POSTAMBLE
+    )
 
     // ---- Payload decoders ----
 

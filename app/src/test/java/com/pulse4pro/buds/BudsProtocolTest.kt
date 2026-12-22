@@ -93,4 +93,13 @@ class BudsProtocolTest {
         val right = BudsProtocol.FrameParser().feed(BudsProtocol.buildSoundBalance(1f)).single()
         assertEquals(32, right.payload[0].toInt())
     }
+
+    @Test
+    fun managerInfoHandshakeEncodesExpectedPayload() {
+        val frame = BudsProtocol.FrameParser()
+            .feed(BudsProtocol.buildManagerInfo(isSamsungDevice = true, sdkInt = 35))
+            .single()
+        assertEquals(BudsProtocol.MSG_MANAGER_INFO, frame.msgId)
+        assertArrayEquals(byteArrayOf(1, 1, 35), frame.payload)
+    }
 }

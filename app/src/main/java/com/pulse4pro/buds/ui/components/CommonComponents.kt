@@ -467,3 +467,51 @@ private fun BatteryPodCard(
         )
     }
 }
+
+@androidx.compose.material3.ExperimentalMaterial3Api
+@Composable
+fun ObsidianSlider(
+    value: Float,
+    onValueChange: (Float) -> Unit,
+    accent: Color,
+    modifier: Modifier = Modifier,
+    valueRange: ClosedFloatingPointRange<Float> = 0f..1f,
+    steps: Int = 0
+) {
+    val fraction = ((value - valueRange.start) / (valueRange.endInclusive - valueRange.start))
+        .coerceIn(0f, 1f)
+    androidx.compose.material3.Slider(
+        value = value,
+        onValueChange = onValueChange,
+        valueRange = valueRange,
+        steps = steps,
+        modifier = modifier,
+        thumb = {
+            Box(
+                modifier = Modifier
+                    .size(20.dp)
+                    .clip(CircleShape)
+                    .background(accent)
+                    .border(2.5.dp, ObsidianTokens.Background, CircleShape)
+            )
+        },
+        track = {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(6.dp)
+                    .clip(CircleShape)
+                    .background(ObsidianTokens.SurfaceActive)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth(fraction)
+                        .height(6.dp)
+                        .clip(CircleShape)
+                        .background(accent)
+                )
+            }
+        }
+    )
+}
+

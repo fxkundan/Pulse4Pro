@@ -280,7 +280,10 @@ fun Pulse4ProRoot(viewModel: BudsViewModel) {
                     )
                 } else {
                     state.pairedDevices.forEach { dev ->
-                        val isCurrent = state.connectionMode == ConnectionMode.LIVE_SPP && state.deviceAddress == dev.address
+                        val isCurrent = state.deviceAddress == dev.address &&
+                            (state.connectionMode == ConnectionMode.LIVE_SPP ||
+                                state.connectionMode == ConnectionMode.LIVE_SMEP ||
+                                state.connectionMode == ConnectionMode.AUDIO_ONLY)
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -310,10 +313,15 @@ fun Pulse4ProRoot(viewModel: BudsViewModel) {
                                     style = MaterialTheme.typography.titleMedium,
                                     color = ObsidianTokens.TextPrimary
                                 )
+                                val meta = buildString {
+                                    append(dev.address)
+                                    if (dev.isConnected) append(" · Audio connected")
+                                    dev.batteryPercent?.let { append(" · $it%") }
+                                }
                                 Text(
-                                    text = dev.address,
+                                    text = meta,
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = ObsidianTokens.TextMuted
+                                    color = if (dev.isConnected) ObsidianTokens.Emerald else ObsidianTokens.TextMuted
                                 )
                             }
                             if (isCurrent) {
@@ -321,6 +329,11 @@ fun Pulse4ProRoot(viewModel: BudsViewModel) {
                             }
                         }
                     }
+                    Text(
+                        text = "Tip: On Samsung phones, Galaxy Buds Manager / Wearable may hold the exclusive SPP socket. Force-stop it in Settings → Apps for direct ANC control, or Pulse4Pro will still attach in A2DP + live 9-Band DSP mode.",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = ObsidianTokens.TextMuted
+                    )
                 }
 
                 Spacer(Modifier.height(2.dp))

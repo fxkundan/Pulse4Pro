@@ -51,11 +51,13 @@ import com.pulse4pro.buds.model.NoiseControlMode
 import com.pulse4pro.buds.ui.BudsViewModel
 import com.pulse4pro.buds.ui.components.BudsHeroStage
 import com.pulse4pro.buds.ui.components.GlassCard
+import com.pulse4pro.buds.ui.components.ObsidianSlider
 import com.pulse4pro.buds.ui.components.SectionHeader
 import com.pulse4pro.buds.ui.components.SettingToggleRow
 import com.pulse4pro.buds.ui.components.StatusPill
 import com.pulse4pro.buds.ui.theme.ObsidianTokens
 
+@androidx.compose.material3.ExperimentalMaterial3Api
 @Composable
 fun HomeScreen(
     state: BudsUiState,
@@ -95,6 +97,8 @@ fun HomeScreen(
                 }
                 val (pillLabel, dotColor) = when (state.connectionMode) {
                     ConnectionMode.LIVE_SPP -> "LIVE SPP" to ObsidianTokens.Emerald
+                    ConnectionMode.LIVE_SMEP -> "LIVE SMEP" to ObsidianTokens.IceCyan
+                    ConnectionMode.AUDIO_ONLY -> "A2DP + DSP" to ObsidianTokens.WarmAmber
                     ConnectionMode.CONNECTING -> "LINKING" to ObsidianTokens.WarmAmber
                     ConnectionMode.DEMO_PREVIEW -> "STUDIO DEMO" to ObsidianTokens.IceCyan
                     ConnectionMode.DISCONNECTED -> "OFFLINE" to ObsidianTokens.Coral
@@ -198,16 +202,12 @@ fun HomeScreen(
                             color = if (state.noiseMode == NoiseControlMode.ADAPTIVE) ObsidianTokens.Violet else ObsidianTokens.IceCyan
                         )
                     }
-                    Slider(
+                    ObsidianSlider(
                         value = state.ancStrength.toFloat(),
                         onValueChange = { viewModel.setAncStrength(it.toInt()) },
                         valueRange = 0f..4f,
                         steps = 3,
-                        colors = SliderDefaults.colors(
-                            thumbColor = if (state.noiseMode == NoiseControlMode.ADAPTIVE) ObsidianTokens.Violet else ObsidianTokens.IceCyan,
-                            activeTrackColor = if (state.noiseMode == NoiseControlMode.ADAPTIVE) ObsidianTokens.Violet else ObsidianTokens.IceCyan,
-                            inactiveTrackColor = ObsidianTokens.SurfaceActive
-                        )
+                        accent = if (state.noiseMode == NoiseControlMode.ADAPTIVE) ObsidianTokens.Violet else ObsidianTokens.IceCyan
                     )
                 }
 
@@ -228,16 +228,12 @@ fun HomeScreen(
                             color = ObsidianTokens.WarmAmber
                         )
                     }
-                    Slider(
+                    ObsidianSlider(
                         value = state.ambientVolume.toFloat(),
                         onValueChange = { viewModel.setAmbientVolume(it.toInt()) },
                         valueRange = 0f..4f,
                         steps = 3,
-                        colors = SliderDefaults.colors(
-                            thumbColor = ObsidianTokens.WarmAmber,
-                            activeTrackColor = ObsidianTokens.WarmAmber,
-                            inactiveTrackColor = ObsidianTokens.SurfaceActive
-                        )
+                        accent = ObsidianTokens.WarmAmber
                     )
                     SettingToggleRow(
                         icon = Icons.Rounded.NoiseAware,
