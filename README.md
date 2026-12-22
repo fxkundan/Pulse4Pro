@@ -2,6 +2,12 @@
 
 An aesthetic, obsidian-themed native Android companion app for the **Samsung Galaxy Buds4 Pro** (`SM-R640`), built with **Kotlin**, **Jetpack Compose**, **Material 3**, real **Bluetooth SPP/RFCOMM** protocol framing, and a true **9-band Studio DSP Equalizer**.
 
+## Download APK
+
+- **Direct download:** [Pulse4Pro-v1.0.0.apk](https://github.com/fxkundan/Pulse4Pro/raw/main/releases/Pulse4Pro-v1.0.0.apk) (`1.3 MB`, Android 8.0+, signed v2)
+- **File page:** [`releases/Pulse4Pro-v1.0.0.apk`](releases/Pulse4Pro-v1.0.0.apk)
+- **SHA-256:** `a5edf29424aa3ea860f1ead5238971d922b83a1423917ff5c35f42a1682b0ebd`
+
 ## Features
 
 - **Home Cockpit**
